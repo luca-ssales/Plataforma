@@ -1,0 +1,387 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered system user / admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "email", "createdAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Prospective client in CRM pipeline",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "maxLength": 200 },
+        "niche": { "type": "string", "maxLength": 100 },
+        "instagram": { "type": "string", "maxLength": 100 },
+        "whatsapp": { "type": "string", "maxLength": 50 },
+        "email": { "type": "string", "maxLength": 150 },
+        "city": { "type": "string", "maxLength": 100 },
+        "currentSite": { "type": "string", "maxLength": 250 },
+        "status": { "type": "string", "maxLength": 50 },
+        "origin": { "type": "string", "maxLength": 100 },
+        "contactDate": { "type": "string" },
+        "lastInteraction": { "type": "string" },
+        "nextAction": { "type": "string", "maxLength": 200 },
+        "estimatedValue": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "convertedClientId": { "type": "string", "maxLength": 100 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["companyName", "status", "createdBy", "createdAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Converted or active client",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "maxLength": 200 },
+        "responsibleName": { "type": "string", "maxLength": 150 },
+        "document": { "type": "string", "maxLength": 50 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "whatsapp": { "type": "string", "maxLength": 50 },
+        "email": { "type": "string", "maxLength": 150 },
+        "address": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "maxLength": 50 },
+        "category": { "type": "string", "maxLength": 50 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "convertedFromLeadId": { "type": "string", "maxLength": 100 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["companyName", "createdBy", "createdAt"]
+    },
+    "Demo": {
+      "title": "Demo",
+      "description": "Interactive demo site created for prospect/client",
+      "type": "object",
+      "properties": {
+        "leadId": { "type": "string", "maxLength": 100 },
+        "clientId": { "type": "string", "maxLength": 100 },
+        "companyName": { "type": "string", "maxLength": 200 },
+        "niche": { "type": "string", "maxLength": 100 },
+        "instagram": { "type": "string", "maxLength": 100 },
+        "demoUrl": { "type": "string", "maxLength": 500 },
+        "repositoryUrl": { "type": "string", "maxLength": 500 },
+        "templateId": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "maxLength": 50 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["companyName", "status", "createdBy", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Client website/app project",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 200 },
+        "type": { "type": "string", "maxLength": 100 },
+        "value": { "type": "number" },
+        "status": { "type": "string", "maxLength": 50 },
+        "progress": { "type": "number" },
+        "deadline": { "type": "string" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "repositoryUrl": { "type": "string", "maxLength": 500 },
+        "previewUrl": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "status", "createdBy", "createdAt"]
+    },
+    "Contract": {
+      "title": "Contract",
+      "description": "Legal contract for project / client",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 100 },
+        "projectId": { "type": "string", "maxLength": 100 },
+        "templateId": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 25000 },
+        "status": { "type": "string", "maxLength": 50 },
+        "value": { "type": "number" },
+        "downPayment": { "type": "number" },
+        "signedAt": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "content", "status", "createdBy", "createdAt"]
+    },
+    "ContractTemplate": {
+      "title": "ContractTemplate",
+      "description": "Contract boilerplate templates with dynamic placeholders",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "maxLength": 25000 },
+        "isDefault": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "content", "createdBy", "createdAt"]
+    },
+    "Proposal": {
+      "title": "Proposal",
+      "description": "Commercial proposal with scope and pricing",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 100 },
+        "leadId": { "type": "string", "maxLength": 100 },
+        "projectId": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "scope": { "type": "string", "maxLength": 5000 },
+        "value": { "type": "number" },
+        "downPayment": { "type": "number" },
+        "deadline": { "type": "string", "maxLength": 100 },
+        "changesIncluded": { "type": "string", "maxLength": 100 },
+        "hosting": { "type": "string", "maxLength": 200 },
+        "domain": { "type": "string", "maxLength": 200 },
+        "maintenance": { "type": "string", "maxLength": 200 },
+        "validUntil": { "type": "string" },
+        "status": { "type": "string", "maxLength": 50 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "value", "status", "createdBy", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Financial payment transaction",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 100 },
+        "projectId": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "type": { "type": "string", "maxLength": 50 },
+        "value": { "type": "number" },
+        "dueDate": { "type": "string" },
+        "paidAt": { "type": "string" },
+        "status": { "type": "string", "maxLength": 50 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["description", "type", "value", "status", "dueDate", "createdBy", "createdAt"]
+    },
+    "MaintenancePlan": {
+      "title": "MaintenancePlan",
+      "description": "Recurring maintenance agreement",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 100 },
+        "planName": { "type": "string", "maxLength": 150 },
+        "monthlyValue": { "type": "number" },
+        "billingDay": { "type": "number" },
+        "includedMinutes": { "type": "number" },
+        "usedMinutes": { "type": "number" },
+        "status": { "type": "string", "maxLength": 50 },
+        "startDate": { "type": "string" },
+        "requestHistory": { "type": "array" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["clientId", "planName", "monthlyValue", "status", "createdBy", "createdAt"]
+    },
+    "Domain": {
+      "title": "Domain",
+      "description": "Managed custom domains and renewals",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 100 },
+        "domain": { "type": "string", "maxLength": 200 },
+        "registrar": { "type": "string", "maxLength": 100 },
+        "registrationDate": { "type": "string" },
+        "renewalDate": { "type": "string" },
+        "annualCost": { "type": "number" },
+        "status": { "type": "string", "maxLength": 50 },
+        "dnsNotes": { "type": "string", "maxLength": 1000 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["domain", "renewalDate", "status", "createdBy", "createdAt"]
+    },
+    "Hosting": {
+      "title": "Hosting",
+      "description": "Client hosting setup",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 100 },
+        "provider": { "type": "string", "maxLength": 100 },
+        "siteUrl": { "type": "string", "maxLength": 500 },
+        "repositoryUrl": { "type": "string", "maxLength": 500 },
+        "plan": { "type": "string", "maxLength": 100 },
+        "cost": { "type": "number" },
+        "renewalDate": { "type": "string" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "maxLength": 50 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["provider", "siteUrl", "createdBy", "createdAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Actionable task items",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 250 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "clientId": { "type": "string", "maxLength": 100 },
+        "leadId": { "type": "string", "maxLength": 100 },
+        "projectId": { "type": "string", "maxLength": 100 },
+        "dueDate": { "type": "string" },
+        "priority": { "type": "string", "maxLength": 50 },
+        "status": { "type": "string", "maxLength": 50 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "priority", "status", "createdBy", "createdAt"]
+    },
+    "ClientFile": {
+      "title": "ClientFile",
+      "description": "Uploaded client documents/files metadata",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 100 },
+        "name": { "type": "string", "maxLength": 255 },
+        "url": { "type": "string", "maxLength": 2000 },
+        "path": { "type": "string", "maxLength": 1000 },
+        "type": { "type": "string", "maxLength": 100 },
+        "size": { "type": "number" },
+        "category": { "type": "string", "maxLength": 50 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["clientId", "name", "url", "createdBy", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Chronological audit and activity feed item",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 500 },
+        "type": { "type": "string", "maxLength": 50 },
+        "entityType": { "type": "string", "maxLength": 50 },
+        "entityId": { "type": "string", "maxLength": 100 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "type", "createdBy", "createdAt"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Freelancer profile and company defaults",
+      "type": "object",
+      "properties": {
+        "developerName": { "type": "string", "maxLength": 150 },
+        "brandName": { "type": "string", "maxLength": 150 },
+        "document": { "type": "string", "maxLength": 50 },
+        "email": { "type": "string", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "whatsapp": { "type": "string", "maxLength": 50 },
+        "city": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 300 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "defaultSiteValue": { "type": "number" },
+        "defaultMaintenanceValue": { "type": "number" },
+        "defaultDeadline": { "type": "string", "maxLength": 100 },
+        "defaultChangesCount": { "type": "string", "maxLength": 50 },
+        "updatedAt": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile information"
+    },
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "CRM leads"
+    },
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Clients and accounts"
+    },
+    "/demos/{demoId}": {
+      "schema": "Demo",
+      "description": "Interactive demos"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Client projects"
+    },
+    "/contracts/{contractId}": {
+      "schema": "Contract",
+      "description": "Project and client contracts"
+    },
+    "/contractTemplates/{templateId}": {
+      "schema": "ContractTemplate",
+      "description": "Templates for contract generation"
+    },
+    "/proposals/{proposalId}": {
+      "schema": "Proposal",
+      "description": "Commercial proposals"
+    },
+    "/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Payments and invoices"
+    },
+    "/maintenancePlans/{planId}": {
+      "schema": "MaintenancePlan",
+      "description": "Maintenance contracts"
+    },
+    "/domains/{domainId}": {
+      "schema": "Domain",
+      "description": "Domain registrations"
+    },
+    "/hosting/{hostingId}": {
+      "schema": "Hosting",
+      "description": "Hosting services"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Tasks and to-dos"
+    },
+    "/clientFiles/{fileId}": {
+      "schema": "ClientFile",
+      "description": "Uploaded client documents/files"
+    },
+    "/activityLogs/{logId}": {
+      "schema": "ActivityLog",
+      "description": "System activity logs"
+    },
+    "/settings/{userId}": {
+      "schema": "Settings",
+      "description": "User specific app and contract settings"
+    }
+  }
+}

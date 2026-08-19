@@ -1,0 +1,162 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isDocumentOwner() {
+      return isSignedIn() && resource.data.createdBy == request.auth.uid;
+    }
+
+    function isCreatingValidDocument() {
+      return isSignedIn() && request.resource.data.createdBy == request.auth.uid;
+    }
+
+    function isPreservingImmutableFields() {
+      return request.resource.data.createdBy == resource.data.createdBy &&
+             request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isOwner(userId) && request.resource.data.id == userId;
+      allow delete: if isOwner(userId);
+    }
+
+    // User settings
+    match /settings/{userId} {
+      allow get: if isOwner(userId);
+      allow create, update: if isOwner(userId);
+      allow delete: if isOwner(userId);
+    }
+
+    // Generic helper for developer-owned collections
+    // Leads
+    match /leads/{leadId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Clients
+    match /clients/{clientId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Demos
+    match /demos/{demoId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Projects
+    match /projects/{projectId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Contracts
+    match /contracts/{contractId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Contract Templates
+    match /contractTemplates/{templateId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Proposals
+    match /proposals/{proposalId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Payments
+    match /payments/{paymentId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Maintenance Plans
+    match /maintenancePlans/{planId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Domains
+    match /domains/{domainId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Hosting
+    match /hosting/{hostingId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Tasks
+    match /tasks/{taskId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Client Files
+    match /clientFiles/{fileId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+
+    // Activity Logs
+    match /activityLogs/{logId} {
+      allow get, delete: if isDocumentOwner();
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isCreatingValidDocument();
+      allow update: if isDocumentOwner() && isPreservingImmutableFields();
+    }
+  }
+}
